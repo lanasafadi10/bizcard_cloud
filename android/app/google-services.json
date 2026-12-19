@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "328752471367",
+    "project_id": "notes-cloud-lanasafadi",
+    "storage_bucket": "notes-cloud-lanasafadi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328752471367:android:64b82330b199f808754062",
+        "android_client_info": {
+          "package_name": "com.example.bizcard_cloud"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEGRN9UBZ6tUkDBIQg-JluiNokWIS47N0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328752471367:android:8b279952ba6dad74754062",
+        "android_client_info": {
+          "package_name": "com.example.notes_cloud"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEGRN9UBZ6tUkDBIQg-JluiNokWIS47N0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
