@@ -37,10 +37,33 @@ class _CardsListScreenState extends State<CardsListScreen> {
     );
     if (yes != true) return;
     try {
-     await CardsDb.cards.doc(card.id).delete();
+    final ref = CardsDb.cards.doc(card.id);
+final original = await ref.get();
+final data = original.data();
+
+if (data == null) return;
+
+await ref.delete();
 
 if (!mounted) return;
-_showMessage('נמחק'); 
+
+ScaffoldMessenger.of(context).clearSnackBars();
+ScaffoldMessenger.of(context).showSnackBar(
+  SnackBar(
+    content: const Text('נמחק'),
+    action: SnackBarAction(
+      label: 'ביטול',
+      onPressed: () async {
+        try {
+          await ref.set(data);
+        } on FirebaseException catch (e) {
+          if (!mounted) return;
+          _showMessage('Firestore: ${e.code}');
+        }
+      },
+    ),
+  ),
+);
     } on FirebaseException catch (e) {
       if (!mounted) return;
       _showMessage('Firestore: ${e.code}');
@@ -92,6 +115,11 @@ _showMessage('נמחק');
     .toList();
                 // TODO 6: how many cards? for example: '3 כרטיסים בענן'
                final countText = '${cards.length} כרטיסים בענן';
+               if (cards.isEmpty) {
+  return const Center(
+    child: Text('אין עדיין כרטיסים. צרו את הראשון!'),
+  );
+}
                 return Column(
                   children: [
                     Text(countText),
